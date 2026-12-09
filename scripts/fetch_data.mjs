@@ -20,7 +20,9 @@ async function getJson(url, tries = 3) {
       if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
       return await res.json();
     } catch (e) {
-      if (i >= tries) throw new Error(`${url}: ${e.message}`);
+      // Node's fetch hides the network reason in e.cause (e.g. ECONNREFUSED, UND_ERR_CONNECT_TIMEOUT).
+      const cause = e.cause ? ` (${e.cause.code ?? e.cause.name}: ${e.cause.message})` : "";
+      if (i >= tries) throw new Error(`${url}: ${e.message}${cause}`);
       await new Promise((r) => setTimeout(r, 2000 * i));
     }
   }
