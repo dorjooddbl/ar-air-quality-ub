@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>Агаарын чанар AR: Улаанбаатар</title>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.min.js" } }
+</script>
+<style>
+  :root {
+    --bg: #111;
+    --panel: rgba(18, 18, 20, 0.82);
+    --text: #f2f2f2;
+    --muted: #b5b5b5;
+    --accent: #4da3ff;
+    --radius: 14px;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-t: env(safe-area-inset-top, 0px);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden;
+    -webkit-tap-highlight-color: transparent; }
+  #cam, #gl, #haze, #nocam { position: fixed; inset: 0; width: 100%; height: 100%; }
+  #cam { object-fit: cover; background: #000; }
+  #nocam { display: none; background: linear-gradient(#5d6b78, #2b2f33); }
+  #gl { touch-action: none; }
+  #haze { pointer-events: none; opacity: 0; transition: opacity .7s ease;
+    background: radial-gradient(ellipse at 50% 45%, rgba(150,140,125,.55), rgba(110,100,90,.95)); }
+
+  /* HUD */
+  #hud { position: fixed; top: calc(8px + var(--safe-t)); left: 8px; right: 8px;
+    background: var(--panel); border-radius: var(--radius); padding: 10px 12px; backdrop-filter: blur(6px); }
+  #hud .row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  #value { font-size: 34px; font-weight: 700; letter-spacing: -.5px; }
+  #unit { color: var(--muted); }
+  #cat { padding: 2px 8px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #111; }
+  #delta { font-size: 14px; color: var(--muted); }
+  #meta, #note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  #note:empty { display: none; }
+  #note { color: #ffcf66; }
+  #timer { position: absolute; top: 10px; right: 12px; font: 600 14px ui-monospace, monospace; color: var(--muted); }
+
+  /* index group card (experiment idx) */
+  #idxcard { margin-top: 2px; }
+  #idxbig { display: inline-block; padding: 8px 14px; border-radius: 12px; color: #111; font-weight: 700; }
+  #idxbig .n { font-size: 30px; margin-right: 8px; }
+  #idxbig .l { font-size: 16px; }
+  #idxbar { position: relative; display: flex; height: 14px; margin: 10px 0 4px; border-radius: 7px; overflow: hidden; }
+  #idxbar span { flex: 1; }
+  #idxmark { position: absolute; top: -4px; width: 4px; height: 22px; background: #fff; border-radius: 2px;
+    box-shadow: 0 0 0 1px #000; transform: translateX(-2px); transition: left .5s ease; }
+  #idxwrap { position: relative; }
+  #idxlabels { display: flex; font-size: 10px; color: var(--muted); }
+  #idxlabels span { flex: 1; text-align: center; }
+
+  /* controls */
+  #panel { position: fixed; left: 0; right: 0; bottom: 0; background: var(--panel);
+    border-radius: var(--radius) var(--radius) 0 0; padding: 4px 12px calc(10px + var(--safe-b));
+    backdrop-filter: blur(6px); max-height: 62vh; overflow-y: auto; }
+  #fold { display: block; width: 100%; border: 0; background: none; color: var(--muted);
+    font-size: 13px; padding: 6px 0 4px; }
+  #fold::before { content: ""; display: block; width: 40px; height: 4px; margin: 0 auto 4px;
+    border-radius: 2px; background: #666; }
+  /* collapsed: only the handle and the mask row stay visible */
+  #panel.collapsed .group:not(#g-mask), #panel.collapsed details,
+  #panel.collapsed #disclaimer, #panel.collapsed #stats { display: none; }
+  .group { margin: 6px 0 10px; }
+  .group > label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  select { width: 100%; font-size: 16px; padding: 10px; border-radius: 10px; border: 0;
+    background: #2a2a2e; color: var(--text); }
+  .seg { display: flex; gap: 6px; }
+  .seg button { flex: 1; min-height: 44px; border: 0; border-radius: 10px; background: #2a2a2e;
+    color: var(--text); font-size: 14px; padding: 6px 4px; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 600; }
+  .seg button:disabled { opacity: .35; }
+  details { margin-top: 4px; }
+  summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+  #advice { margin: 4px 0 6px 18px; padding: 0; }
+  #advice li { margin: 3px 0; }
+  #disclaimer { font-size: 11px; color: var(--muted); margin-top: 8px; }
+  #stats { font: 11px ui-monospace, monospace; color: var(--muted); }
+
+  /* start / end overlays */
+  .overlay { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center;
+    gap: 14px; padding: 28px; background: #111; z-index: 10; }
+  .overlay h1 { font-size: 22px; margin: 0; }
+  .overlay p { margin: 0; color: var(--muted); }
+  .overlay button, .overlay a.btn { min-height: 52px; font-size: 18px; border: 0; border-radius: 12px;
+    background: var(--accent); color: #fff; font-weight: 600; text-align: center; text-decoration: none;
+    display: flex; align-items: center; justify-content: center; }
+  .overlay button:disabled { opacity: .5; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<video id="cam" playsinline muted autoplay></video>
+<div id="nocam"></div>
+<canvas id="gl"></canvas>
+<div id="haze"></div>
+
+<section id="hud" hidden>
+  <div id="timer" hidden></div>
+  <div class="row" id="numrow">
+    <span id="value">–</span><span id="unit">µg/m³ PM2.5</span>
+    <span id="cat"></span>
+  </div>
+  <div id="idxcard" hidden>
+    <div id="idxbig"><span class="n"></span><span class="l"></span></div>
+    <div id="idxwrap">
+      <div id="idxbar"></div>
+      <div id="idxmark"></div>
+    </div>
+    <div id="idxlabels"></div>
+  </div>
+  <div id="delta"></div>
+  <div id="meta"></div>
+  <div id="note"></div>
+</section>
+
+<section id="panel" hidden>
+  <button id="fold" aria-expanded="true">Сонголтуудыг хураах</button>
+  <div class="group" id="g-district">
+    <label for="district">Дүүрэг</label>
+    <select id="district"></select>
+  </div>
+  <div class="group" id="g-setting">
+    <label>Хаана байна вэ?</label>
+    <div class="seg" data-name="setting">
+      <button data-value="outdoor" aria-pressed="true">Гадаа</button>
+      <button data-value="indoor_apt" aria-pressed="false">Дотор: орон сууц</button>
+      <button data-value="indoor_ger" aria-pressed="false">Дотор: гэр, байшин</button>
+    </div>
+  </div>
+  <div class="group" id="g-mask">
+    <label>Маск (гадаа)</label>
+    <div class="seg" data-name="mask">
+      <button data-value="none" aria-pressed="true">Маскгүй</button>
+      <button data-value="basic" aria-pressed="false">Энгийн маск</button>
+      <button data-value="n95" aria-pressed="false">N95 / KN95</button>
+    </div>
+  </div>
+  <div class="group" id="g-purifier">
+    <label>Агаар цэвэршүүлэгч (дотор)</label>
+    <div class="seg" data-name="purifier">
+      <button data-value="off" aria-pressed="true">Байхгүй</button>
+      <button data-value="on" aria-pressed="false">Ажиллаж байна</button>
+    </div>
+  </div>
+
+  <details id="what">
+    <summary>Одоо юу хийх вэ?</summary>
+    <ul id="advice"></ul>
+  </details>
+
+  <p id="disclaimer">
+    Энэ дүрслэл нь хэмжилт биш. Камерын зургаас агаарын бохирдлыг хэмждэггүй. Тоосонцор ба утааны
+    нягтыг агаарын чанарын станцуудын сүүлийн 24 цагийн дундаж утгаас AQI-ийн босгонд суурилж гаргасан.
+    Дотор/гадаа, маск, цэвэршүүлэгчийн нөлөө нь ойролцоо коэффициент.
+  </p>
+  <div id="stats"></div>
+</section>
+
+<section id="start" class="overlay">
+  <h1 id="start-title">Агаарын чанар: Улаанбаатар</h1>
+  <p id="start-text">Камераа нээгээд, станцуудын дундаж PM2.5 утгыг таны эргэн тойронд утаа, тоосонцор болгон харуулна.</p>
+  <p id="start-privacy">Камер болон утасны хөдөлгөөн мэдрэгчийг ашиглах зөвшөөрөл асууна. Зураг, байршил хадгалахгүй, хаашаа ч илгээхгүй.</p>
+  <button id="go">Эхлүүлэх</button>
+  <p id="startmsg"></p>
+</section>
+
+<section id="end" class="overlay" hidden>
+  <h1>Баярлалаа</h1>
+  <p id="end-text"></p>
+  <a id="end-link" class="btn" hidden>Асуулга руу шилжих</a>
+</section>
+
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>

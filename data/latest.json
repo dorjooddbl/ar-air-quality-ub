@@ -1,0 +1,370 @@
+{
+  "source": "portal",
+  "unit": "µg/m³",
+  "generated_at": "2026-12-09T16:20:34.744Z",
+  "portal_last_synced_at": "2026-12-10T00:01:17+08:00",
+  "window": {
+    "start": "2026-12-09T00:00+08:00",
+    "end": "2026-12-10T00:00+08:00",
+    "hours": 24
+  },
+  "city": {
+    "pm25": 69.4,
+    "median": 48.7,
+    "used": 16,
+    "total": 22
+  },
+  "districts": {
+    "Баянгол": {
+      "pm25": 52.6,
+      "median": 36.2,
+      "used": 3,
+      "total": 3,
+      "fallback": false
+    },
+    "Баянзүрх": {
+      "pm25": 53.6,
+      "median": 39,
+      "used": 3,
+      "total": 5,
+      "fallback": false
+    },
+    "Сонгинохайрхан": {
+      "pm25": 131.5,
+      "median": 82.2,
+      "used": 3,
+      "total": 4,
+      "fallback": false
+    },
+    "Сүхбаатар": {
+      "pm25": 124.1,
+      "median": 124.1,
+      "used": 1,
+      "total": 3,
+      "fallback": false
+    },
+    "Хан-Уул": {
+      "pm25": 31.3,
+      "median": 23.8,
+      "used": 5,
+      "total": 5,
+      "fallback": false
+    },
+    "Чингэлтэй": {
+      "pm25": 115.9,
+      "median": 115.9,
+      "used": 1,
+      "total": 1,
+      "fallback": false
+    },
+    "Налайх": {
+      "pm25": 69.4,
+      "median": 48.7,
+      "used": 0,
+      "total": 1,
+      "fallback": true
+    },
+    "Багануур": {
+      "pm25": 69.4,
+      "median": 48.7,
+      "used": 0,
+      "total": 0,
+      "fallback": true
+    },
+    "Багахангай": {
+      "pm25": 69.4,
+      "median": 48.7,
+      "used": 0,
+      "total": 0,
+      "fallback": true
+    }
+  },
+  "stations": [
+    {
+      "code": "12301",
+      "name": "Бөхийн өргөө",
+      "district": "Баянзүрх",
+      "mean": null,
+      "median": null,
+      "n_valid": 0,
+      "n_rows": 24,
+      "last_valid_time": null,
+      "portal_pm25_24h": null,
+      "used": false,
+      "reason": "no_valid_values"
+    },
+    {
+      "code": "12303",
+      "name": null,
+      "district": "Баянзүрх",
+      "mean": null,
+      "median": null,
+      "n_valid": 0,
+      "n_rows": 0,
+      "last_valid_time": null,
+      "portal_pm25_24h": null,
+      "used": false,
+      "reason": "no_valid_values"
+    },
+    {
+      "code": "12304",
+      "name": "Шархад",
+      "district": "Баянзүрх",
+      "mean": 91.1,
+      "median": 68.7,
+      "n_valid": 24,
+      "n_rows": 24,
+      "last_valid_time": "2026-12-10T00:00+08:00",
+      "portal_pm25_24h": 72,
+      "used": true,
+      "reason": null
+    },
+    {
+      "code": "12305",
+      "name": "Амгалан-3",
+      "district": "Баянзүрх",
+      "mean": 30.6,
+      "median": 27.9,
+      "n_valid": 24,
+      "n_rows": 24,
+      "last_valid_time": "2026-12-10T00:00+08:00",
+      "portal_pm25_24h": 36,
+      "used": true,
+      "reason": null
+    },
+    {
+      "code": "12306",
+      "name": "Шинэ 100 айл төв",
+      "district": "Баянзүрх",
+      "mean": 39,
+      "median": 37,
+      "n_valid": 22,
+      "n_rows": 22,
+      "last_valid_time": "2026-12-09T22:00+08:00",
+      "portal_pm25_24h": 49,
+      "used": true,
+      "reason": null
+    },
+    {
+      "code": "12401",
+      "name": null,
+      "district": "Сонгинохайрхан",
+      "mean": null,
+      "median": null,
+      "n_valid": 0,
+      "n_rows": 0,
+      "last_valid_time": null,
+      "portal_pm25_24h": null,
+      "used": false,
+      "reason": "no_valid_values"
+    },
+    {
+      "code": "12402",
+      "name": "Толгойт-1",
+      "district": "Сонгинохайрхан",
+      "mean": 70.9,
+      "median": 68.1,
+      "n_valid": 24,
+      "n_rows": 24,
+      "last_valid_time": "2026-12-10T00:00+08:00",
+      "portal_pm25_24h": 54,
+      "used": true,
+      "reason": null
+    },
+    {
+      "code": "12403",
+      "name": "Баянхошуу-6",
+      "district": "Сонгинохайрхан",
+      "mean": 241.5,
+      "median": 241.4,
+      "n_valid": 24,
+      "n_rows": 24,
+      "last_valid_time": "2026-12-10T00:00+08:00",
+      "portal_pm25_24h": 197,
+      "used": true,
+      "reason": null
+    },
+    {
+      "code": "12404",
+      "name": "5 Шар",
+      "district": "Сонгинохайрхан",
+      "mean": 82.2,
+      "median": 84,
+      "n_valid": 21,
+      "n_rows": 21,
+      "last_valid_time": "2026-12-09T22:00+08:00",
+      "portal_pm25_24h": 52,
+      "used": true,
+      "reason": null
+    },
+    {
+      "code": "12501",
+      "name": "100 айл",
+      "district": "Сүхбаатар",
+      "mean": null,
+      "median": null,
+      "n_valid": 0,
+      "n_rows": 24,
+      "last_valid_time": null,
+      "portal_pm25_24h": null,
+      "used": false,
+      "reason": "no_valid_values"
+    },
+    {
+      "code": "12503",
+      "name": "5 буудал",
+      "district": "Сүхбаатар",
+      "mean": null,
+      "median": null,
+      "n_valid": 0,
+      "n_rows": 24,
+      "last_valid_time": null,
+      "portal_pm25_24h": null,
+      "used": false,
+      "reason": "no_valid_values"
+    },
+    {
+      "code": "12504",
+      "name": "Дамбадаржаа-5",
+      "district": "Сүхбаатар",
+      "mean": 124.1,
+      "median": 106.7,
+      "n_valid": 24,
+      "n_rows": 24,
+      "last_valid_time": "2026-12-10T00:00+08:00",
+      "portal_pm25_24h": 130,
+      "used": true,
+      "reason": null
+    },
+    {
+      "code": "12601",
+      "name": "Мишээл экспо",
+      "district": "Хан-Уул",
+      "mean": 21.7,
+      "median": 22.9,
+      "n_valid": 24,
+      "n_rows": 24,
+      "last_valid_time": "2026-12-10T00:00+08:00",
+      "portal_pm25_24h": 31,
+      "used": true,
+      "reason": null
+    },
+    {
+      "code": "12602",
+      "name": "Витафит милк",
+      "district": "Хан-Уул",
+      "mean": 35.8,
+      "median": 34.4,
+      "n_valid": 24,
+      "n_rows": 24,
+      "last_valid_time": "2026-12-10T00:00+08:00",
+      "portal_pm25_24h": 49,
+      "used": true,
+      "reason": null
+    },
+    {
+      "code": "12603",
+      "name": "Богд хааны ордон музей",
+      "district": "Хан-Уул",
+      "mean": 16.7,
+      "median": 21,
+      "n_valid": 21,
+      "n_rows": 24,
+      "last_valid_time": "2026-12-10T00:00+08:00",
+      "portal_pm25_24h": 26,
+      "used": true,
+      "reason": null
+    },
+    {
+      "code": "12604",
+      "name": "Яармаг",
+      "district": "Хан-Уул",
+      "mean": 58.4,
+      "median": 59.1,
+      "n_valid": 24,
+      "n_rows": 24,
+      "last_valid_time": "2026-12-10T00:00+08:00",
+      "portal_pm25_24h": 49,
+      "used": true,
+      "reason": null
+    },
+    {
+      "code": "12605",
+      "name": "Нисэх-4",
+      "district": "Хан-Уул",
+      "mean": 23.8,
+      "median": 21.6,
+      "n_valid": 24,
+      "n_rows": 24,
+      "last_valid_time": "2026-12-10T00:00+08:00",
+      "portal_pm25_24h": 26,
+      "used": true,
+      "reason": null
+    },
+    {
+      "code": "12701",
+      "name": "Хайлааст",
+      "district": "Чингэлтэй",
+      "mean": 115.9,
+      "median": 114.4,
+      "n_valid": 24,
+      "n_rows": 24,
+      "last_valid_time": "2026-12-10T00:00+08:00",
+      "portal_pm25_24h": 139,
+      "used": true,
+      "reason": null
+    },
+    {
+      "code": "12801",
+      "name": "Баруун 4 зам",
+      "district": "Баянгол",
+      "mean": 36.2,
+      "median": 37,
+      "n_valid": 24,
+      "n_rows": 24,
+      "last_valid_time": "2026-12-10T00:00+08:00",
+      "portal_pm25_24h": 44,
+      "used": true,
+      "reason": null
+    },
+    {
+      "code": "12802",
+      "name": "MНTҮ-2",
+      "district": "Баянгол",
+      "mean": 32.4,
+      "median": 23.3,
+      "n_valid": 24,
+      "n_rows": 24,
+      "last_valid_time": "2026-12-10T00:00+08:00",
+      "portal_pm25_24h": 19,
+      "used": true,
+      "reason": null
+    },
+    {
+      "code": "12803",
+      "name": "3, 4-р Хорооллын эцэс",
+      "district": "Баянгол",
+      "mean": 89.3,
+      "median": 83,
+      "n_valid": 22,
+      "n_rows": 22,
+      "last_valid_time": "2026-12-09T22:00+08:00",
+      "portal_pm25_24h": 65,
+      "used": true,
+      "reason": null
+    },
+    {
+      "code": "12901",
+      "name": "Налайх",
+      "district": "Налайх",
+      "mean": null,
+      "median": null,
+      "n_valid": 0,
+      "n_rows": 24,
+      "last_valid_time": null,
+      "portal_pm25_24h": null,
+      "used": false,
+      "reason": "no_valid_values"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+three.js r187 (npm three@0.187.0), minified builds from
+https://cdn.jsdelivr.net/npm/three@0.187.0/build/
+
+three.module.min.js imports "./three.core.js", so three.core.min.js is saved under that name.
+Vendored so participants load nothing from third-party CDNs. License: MIT (LICENSE).

@@ -1,0 +1,6 @@
+{
+  "name": "ar-air-quality",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

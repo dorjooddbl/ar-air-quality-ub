@@ -1,0 +1,6 @@
+{
+  "district": "Сонгинохайрхан",
+  "setting": "outdoor",
+  "pm25_ugm3": 150,
+  "note": "Fixed experiment scenario (D5). Not live data. Value proposed in CLAUDE.md; confirm before the main study."
+}

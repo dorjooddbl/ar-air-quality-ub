@@ -1,0 +1,39 @@
+name: Update air quality data
+
+on:
+  schedule:
+    # Portal syncs once a day at ~00:01 Ulaanbaatar time (UTC+8); run at 00:30 UB = 16:30 UTC.
+    - cron: "30 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test
+        run: node --test
+      - name: Fetch portal data
+        run: node scripts/fetch_data.mjs --out data/latest.json
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/latest.json; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add data/latest.json
+          git commit -m "data: update latest.json"
+          git push
