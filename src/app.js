@@ -33,8 +33,22 @@ const ADVICE = {
   ],
 };
 
+function adviceLevel(catKey) {
+  return catKey === "good" || catKey === "moderate" ? "low" : catKey === "usg" ? "mid" : "high";
+}
+
+// Demo only: the single most important action, shown in the HUD (experiment mode never uses it).
+const TOP_TIP = {
+  low: "Агаар харьцангуй цэвэр. Ердийн үйл ажиллагаагаа хийж болно.",
+  mid: "Гадаа гарахдаа N95/KN95 маск зүүгээрэй.",
+  high: "Гадуур явахаа багасгаж, гарах бол N95/KN95 маск зүүгээрэй.",
+};
+
+// Demo only: alert when outdoor air (without protection) reaches "Эрүүл бус" (US EPA AQI > 150).
+const ALERT_AQI = 150;
+
 function renderAdvice(catKey) {
-  const list = catKey === "good" || catKey === "moderate" ? ADVICE.low : catKey === "usg" ? ADVICE.mid : ADVICE.high;
+  const list = ADVICE[adviceLevel(catKey)];
   $("advice").replaceChildren(...list.map((t) => {
     const li = document.createElement("li");
     li.textContent = t;
@@ -122,7 +136,19 @@ function runDemo() {
     if (state.setting !== "outdoor") notes.push("Дотор утга нь ойролцоо тооцоо.");
     $("note").textContent = notes.join(" ");
 
-    renderAdvice(cat?.key);
+    // Advice, tip and alert describe the outdoor air itself (as in experiment mode), so a mask
+    // or purifier choice never turns them into "the air is clean".
+    const outdoorCat = aqiFromPm25(base);
+    renderAdvice(outdoorCat?.key);
+
+    // threshold alert
+    const alertOn = outdoorCat != null && outdoorCat.aqi > ALERT_AQI;
+    $("alert").hidden = !alertOn;
+    $("alert").textContent = alertOn
+      ? `Гадаа агаар ${outdoorCat.label.toLowerCase()} (AQI ${outdoorCat.aqi}). Гадуур явахаа багасгаарай.`
+      : "";
+    $("tip").hidden = !outdoorCat;
+    $("tip").textContent = outdoorCat ? TOP_TIP[adviceLevel(outdoorCat.key)] : "";
 
     const outdoor = state.setting === "outdoor";
     document.querySelectorAll('[data-name="mask"] button').forEach((b) => (b.disabled = !outdoor));

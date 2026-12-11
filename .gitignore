@@ -7,3 +7,6 @@ __pycache__/
 # participant data and analysis outputs stay local
 analysis/data/
 analysis/output/
+
+# Private reference PDFs (repo is public)
+docs/reference/
