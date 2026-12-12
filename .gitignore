@@ -10,3 +10,6 @@ analysis/output/
 
 # Private reference PDFs (repo is public)
 docs/reference/
+
+# Raw portal exports (large, regenerated on demand)
+data/export/
